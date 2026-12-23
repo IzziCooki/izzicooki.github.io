@@ -1,1379 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Expert Full-Stack Developer in NYC | Dean Hauser specializes in modern web applications, automation solutions, and scalable digital products. 5+ years of experience in MERN stack, Python, and Three.js development.">
-    <meta name="keywords" content="Full Stack Developer Maine, Web Developer Portland, JavaScript Developer, React Developer, Python Automation Expert, MERN Stack Developer, Three.js Developer, Freelance Web Developer">
-    <meta name="author" content="Dean Hauser">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="7 days">
-    <meta property="og:title" content="Dean Hauser | Full-Stack Developer Portfolio | Web & Automation Expert">
-    <meta property="og:description" content="Experienced full-stack developer specializing in modern web applications, automation solutions, and scalable digital products. View my portfolio of successful projects.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://deanhauser.dev">
-    <meta property="og:image" content="https://deanhauser.dev/person.jpg">
-    <meta property="og:site_name" content="Dean Hauser Portfolio">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dean Hauser | Full-Stack Developer Portfolio">
-    <meta name="twitter:description" content="Expert full-stack developer specializing in modern web applications and automation solutions. View my portfolio.">
-    <meta name="twitter:image" content="https://deanhauser.dev/person.jpg">
-    <link rel="canonical" href="https://deanhauser.dev">
-    <title>Dean Hauser • Expert Full-Stack Developer | Web Applications & Automation Solutions</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Reset and Base Styles */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        :root {
-            --primary: #000;
-            --secondary: #fff;
-            --accent: #0066ff;
-            --gray-100: #f7f7f7;
-            --gray-200: #e4e4e4;
-            --gray-300: #c6c6c6;
-            --gray-400: #999;
-            --gray-500: #666;
-            --gray-600: #333;
-            --max-width: 1200px;
-            --header-height: 80px;
-            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-        }
-        
-        /* Prevent horizontal scroll */
-        html, body {
-            overflow-x: hidden;
-            max-width: 100%;
-        }
-        
-        html {
-            font-size: 16px;
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            color: var(--primary);
-            background: var(--secondary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Sophisticated Background Gradient */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at top right, rgba(147, 51, 234, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom left, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom right, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-                linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-            z-index: -1;
-            pointer-events: none;
-        }
-        
-        /* Typography */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-        
-        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-        h2 { font-size: clamp(2rem, 4vw, 3rem); }
-        h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-        
-        p {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--gray-600);
-        }
-        
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: all 0.3s var(--ease-out-expo);
-        }
-        
-        /* Container */
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-        
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: var(--header-height);
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-        
-        header.scrolled {
-            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
-        }
-        
-        nav {
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 3rem;
-        }
-        
-        .nav-link {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--gray-600);
-            position: relative;
-            padding: 0.5rem 0;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s var(--ease-out-expo);
-        }
-        
-        .nav-link:hover {
-            color: var(--primary);
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        /* Mobile Menu */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-            z-index: 1001;
-        }
-        
-        .menu-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--primary);
-            margin: 5px 0;
-            transition: all 0.3s ease;
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: calc(var(--header-height) + 4rem) 0 4rem;
-        }
-        
-        .hero-content {
-            width: 100%;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--gray-500);
-            margin-bottom: 1rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-        
-        .hero-title {
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease 0.1s forwards;
-        }
-        
-        .hero-description {
-            max-width: 600px;
-            margin-bottom: 3rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease 0.2s forwards;
-        }
-        
-        .hero-cta {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease 0.3s forwards;
-        }
-        
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 1rem 2rem;
-            font-size: 1rem;
-            font-weight: 500;
-            border-radius: 50px;
-            transition: all 0.3s var(--ease-out-expo);
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-        
-        .btn-primary {
-            background: var(--primary);
-            color: var(--secondary);
-            border-color: var(--primary);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border-color: var(--gray-300);
-        }
-        
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            background: var(--primary);
-            color: var(--secondary);
-        }
-        
-        /* Section Base */
-        section {
-            padding: 6rem 0;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        
-        .section-subtitle {
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--gray-400);
-            margin-bottom: 1rem;
-        }
-        
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: start;
-        }
-        
-        .about-image {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            aspect-ratio: 1;
-        }
-        
-        .about-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s var(--ease-out-expo);
-        }
-        
-        .about-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        .about-text h3 {
-            margin-bottom: 1.5rem;
-        }
-        
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-        
-        .about-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 2rem;
-        }
-        
-        .skill-tag {
-            padding: 0.5rem 1rem;
-            background: var(--gray-100);
-            border-radius: 25px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        
-        .skill-tag:hover {
-            background: var(--primary);
-            color: var(--secondary);
-            transform: translateY(-2px);
-        }
-        
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            width: 100%;
-        }
-        
-        .project-card {
-            background: var(--gray-100);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.3s var(--ease-out-expo);
-            cursor: pointer;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-        
-        .project-image {
-            position: relative;
-            height: 250px;
-            overflow: hidden;
-            background: var(--gray-200);
-        }
-        
-        .project-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s var(--ease-out-expo);
-        }
-        
-        .project-card:hover .project-image img {
-            transform: scale(1.1);
-        }
-        
-        .project-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .project-card:hover .project-overlay {
-            opacity: 1;
-        }
-        
-        .project-link {
-            padding: 0.75rem 1.5rem;
-            background: var(--secondary);
-            color: var(--primary);
-            border-radius: 25px;
-            font-weight: 500;
-            transform: translateY(10px);
-            transition: transform 0.3s var(--ease-out-expo);
-        }
-        
-        .project-card:hover .project-link {
-            transform: translateY(0);
-        }
-        
-        .project-content {
-            padding: 2rem;
-        }
-        
-        .project-title {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .project-description {
-            font-size: 0.875rem;
-            color: var(--gray-500);
-            margin-bottom: 1rem;
-        }
-        
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        
-        .tech-badge {
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            background: var(--secondary);
-            border-radius: 15px;
-            font-weight: 500;
-        }
-        
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: var(--gray-200);
-        }
-        
-        .timeline-item {
-            position: relative;
-            padding: 2rem 0;
-        }
-        
-        .timeline-content {
-            background: var(--gray-100);
-            padding: 2rem;
-            border-radius: 20px;
-            width: calc(50% - 2rem);
-            position: relative;
-        }
-        
-        .timeline-item:nth-child(odd) .timeline-content {
-            margin-left: auto;
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            width: 16px;
-            height: 16px;
-            background: var(--primary);
-            border: 4px solid var(--secondary);
-            border-radius: 50%;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-        }
-        
-        .timeline-date {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--gray-400);
-            margin-bottom: 0.5rem;
-        }
-        
-        .timeline-title {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .timeline-company {
-            font-size: 1rem;
-            color: var(--gray-500);
-            margin-bottom: 1rem;
-        }
-        
-        .timeline-description {
-            font-size: 0.875rem;
-            color: var(--gray-600);
-            line-height: 1.6;
-        }
-        
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        
-        .skill-category {
-            text-align: center;
-        }
-        
-        .skill-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 1rem;
-            background: var(--gray-100);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        
-        .skill-category:hover .skill-icon {
-            background: var(--primary);
-            color: var(--secondary);
-            transform: scale(1.1);
-        }
-        
-        .skill-name {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        
-        .skill-list {
-            font-size: 0.875rem;
-            color: var(--gray-500);
-            line-height: 1.8;
-        }
-        
-        /* Contact Section */
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .contact-form {
-            margin-top: 3rem;
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-            text-align: left;
-        }
-        
-        .form-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            color: var(--gray-600);
-        }
-          .form-input, .form-textarea {
-            width: 100%;
-            padding: 1rem;
-            background: #eaeaea;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            outline: none;
-        }
-        
-        .form-input:focus, .form-textarea:focus {
-            border-color: var(--primary);
-            background: var(--secondary);
-        }
-        
-        .form-textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-        
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-            color: var(--gray-600);
-        }
-        
-        .contact-link:hover {
-            color: var(--primary);
-        }
-        
-        /* Footer */
-        footer {
-            padding: 3rem 0;
-            text-align: center;
-            border-top: 1px solid var(--gray-200);
-        }
-        
-        .footer-text {
-            font-size: 0.875rem;
-            color: var(--gray-400);
-        }
-        
-        /* Animations */
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s var(--ease-out-expo);
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        /* Loading State */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--gray-300);
-            border-radius: 50%;
-            border-top-color: var(--primary);
-            animation: spin 0.8s linear infinite;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .container {
-                padding: 0 1rem;
-                max-width: 100%;
-            }
-            
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.75rem; }
-            h3 { font-size: 1.25rem; }
-            p { font-size: 0.95rem; }
-            
-            .hero {
-                padding: calc(var(--header-height) + 2rem) 0 2rem;
-            }
-            
-            .hero-cta {
-                flex-direction: column;
-                width: 100%;
-            }
-            
-            .btn {
-                width: 100%;
-                text-align: center;
-                justify-content: center;
-            }
-            
-            section {
-                padding: 3rem 0;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: var(--header-height);
-                left: 0;
-                right: 0;
-                background: var(--secondary);
-                flex-direction: column;
-                padding: 2rem;
-                gap: 1.5rem;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-                transform: translateY(-100%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.3s ease;
-            }
-            
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-            
-            .menu-toggle {
-                display: block;
-            }
-            
-            .menu-toggle.active span:nth-child(1) {
-                transform: rotate(45deg) translate(5px, 5px);
-            }
-            
-            .menu-toggle.active span:nth-child(2) {
-                opacity: 0;
-            }
-            
-            .menu-toggle.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(7px, -6px);
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .about-image {
-                max-width: 300px;
-                margin: 0 auto;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            
-            .project-content {
-                padding: 1.5rem;
-            }
-            
-            .timeline::before {
-                left: 0;
-            }
-            
-            .timeline-content {
-                width: calc(100% - 2rem);
-                margin-left: 2rem;
-            }
-            
-            .timeline-dot {
-                left: 0;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .contact-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-        
-        /* Print Styles */
-        @media print {
-            header, .hero-cta, .project-overlay, .menu-toggle {
-                display: none;
-            }
-            
-            body {
-                color: black;
-                background: white;
-            }
-            
-            .project-card, .timeline-content, .skill-icon {
-                break-inside: avoid;
-            }
-        }
-    </style>
-    <!-- Schema Markup -->
-    <script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "Person",
-        "name": "Dean Hauser",
-        "jobTitle": "Full-Stack Developer",
-        "url": "https://izzicooki.github.io",
-        "image": "https://deanhauser.dev/person.jpg",
-        "sameAs": [
-            "https://github.com/IzziCooki",
-            "https://www.linkedin.com/in/dean-hauser-813b10244"
-        ],
-        "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "University of Maine"
-        },
-        "knowsAbout": ["Web Development", "JavaScript", "React", "Node.js", "Python", "MongoDB", "Three.js", "Automation", "API Design"],
-        "worksFor": {
-            "@type": "Organization",
-            "name": "Self-Employed",
-            "description": "Freelance Full-Stack Development Services"
-        },
-        "makesOffer": {
-            "@type": "Offer",
-            "itemOffered": [{
-                "@type": "Service",
-                "name": "Web Application Development",
-                "description": "Custom web applications using modern technologies"
-            },
-            {
-                "@type": "Service",
-                "name": "Automation Solutions",
-                "description": "Custom automation scripts and tools"
-            },
-            {
-                "@type": "Service",
-                "name": "API Development",
-                "description": "RESTful API design and implementation"
-            }]
-        }
-    }
-    </script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#174a3a">
+<meta name="color-scheme" content="light">
+<title>Dean Hauser, IT and development in New York</title>
+<meta name="description" content="Dean Hauser is looking for an IT job in New York City. Tech support, networking and web development, with a B.S. in Computer Science from the University of Maine.">
+
+<link rel="canonical" href="https://deanh.me/">
+<meta property="og:title" content="Dean Hauser, IT and development in New York">
+<meta property="og:description" content="Looking for an IT job in New York City. See my projects and resume.">
+<meta property="og:url" content="https://deanh.me/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://deanh.me/static/img/social.ea972f66f2ae.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/img/favicon.f9e975e4233a.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Notes by Dean Hauser" href="https://deanh.me/feed.xml">
+<link rel="preload" href="/static/fonts/archivo.7e1eafd5c25e.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/site.269c8b68d82d.css">
+<script src="/static/js/site.84302c4565c5.js" defer></script>
+
 </head>
-<body>
-    <!-- Header -->
-    <header id="header">
-        <nav class="container">
-            <a href="#" class="logo">Dean Hauser</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </nav>
-    </header>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="/">Dean Hauser</a>
+  <nav aria-label="Main">
+    <a href="/work/">Work</a>
+    <a href="/resume/">Resume</a>
+    <a href="/blog/">Notes</a>
+    <a href="mailto:dean.hauser@maine.edu">Email</a>
+  </nav>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <p class="hero-subtitle">Freelance Developer</p>
-                <h1 class="hero-title">Building digital experiences<br>with modern technologies</h1>
-                <p class="hero-description">
-                    I'm Dean Hauser, a full-stack developer specializing in creating robust web applications, 
-                    automation solutions, and scalable digital products that drive business growth.
-                </p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="main">
+<section class="fence hero">
+  <article class="flyer">
+    <div class="flyer-body">
+      <h1>Need IT help?</h1>
+      <p class="flyer-lead">I’m Dean Hauser. I live in New York City and I’m looking for an IT job here.</p>
+      <ul>
+        <li>Tech support for people who don’t speak tech</li>
+        <li>Networks, servers and Docker</li>
+        <li>Websites, scripts and automation</li>
+      </ul>
+      <p class="flyer-actions"><a class="button primary" href="/resume/">Read my resume</a> <a class="text-link" href="mailto:dean.hauser@maine.edu">dean.hauser@maine.edu</a></p>
+    </div>
+    <p class="tab-hint" id="tab-status" role="status">Take a tab to copy my email.</p>
+    <div class="tabs">
+      <a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" aria-label="Copy my email address"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a>
+      <a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab taken" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a><a class="tab" href="mailto:dean.hauser@maine.edu" data-email="dean.hauser@maine.edu" tabindex="-1" aria-hidden="true"><span><b>Dean Hauser, IT</b>dean.hauser@maine.edu</span></a>
+    </div>
+  </article>
+  <div class="wall">
+    <a class="poster yellow" href="#pc-pal"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M60 262h300l40 38H20z" fill="#dca416"/>
+<path d="M158 226h92l14 40H144z" fill="#c9c2ae"/><path d="M212 226h38l14 40h-44z" fill="#a39b85"/>
+<rect x="62" y="28" width="276" height="204" rx="18" fill="#efe9d8"/><path d="M320 28q18 0 18 18v168q0 18-18 18H80q-10 0-15-8h237q18 0 18-18z" fill="#c9c2ae"/>
+<rect x="84" y="48" width="218" height="152" rx="10" fill="#12322a"/>
+<path d="M108 64h156q10 0 10 10v42q0 10-10 10H138l-18 14v-14h-12q-10 0-10-10V74q0-10 10-10z" fill="#fff"/>
+<text x="112" y="90" font-size="17" font-weight="700" fill="#12322a">One step at a time.</text><text x="112" y="112" font-size="17" fill="#12322a">You’re doing fine.</text>
+<rect x="140" y="150" width="140" height="36" rx="8" fill="#e2452c"/><text x="210" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Done, next</text>
+<circle cx="288" cy="216" r="5" fill="#3b8f62"/>
+</svg>
+<strong>PC Pal</strong></a><a class="poster blue" href="#network-admin-agent"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<g stroke="#fff" stroke-width="7" fill="none"><path d="M92 62h94M206 80v62M206 160v32M80 246v-54h252v54M206 192v54"/></g>
+<path d="M52 82a22 22 0 0 1 4-43 30 30 0 0 1 54-3 24 24 0 0 1 0 46z" fill="#a9c8f5"/><text x="80" y="69" text-anchor="middle" font-size="16" font-weight="700" fill="#0f2c63">WAN</text>
+<rect x="156" y="36" width="104" height="50" rx="4" fill="#f7c52d"/><path d="M156 78h104v8H156z" fill="#dca416"/><text x="208" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#12201b">firewall</text>
+<rect x="136" y="130" width="140" height="38" rx="4" fill="#fff"/><path d="M136 160h140v8H136z" fill="#c3cede"/><g fill="#1c4fa1"><path d="M150 140h12v12h-12zM170 140h12v12h-12zM190 140h12v12h-12zM210 140h12v12h-12zM230 140h12v12h-12zM250 140h12v12h-12z"/></g>
+<g fill="#fff"><rect x="42" y="226" width="76" height="48" rx="4"/><rect x="168" y="226" width="76" height="48" rx="4"/><rect x="294" y="226" width="76" height="48" rx="4"/></g><g font-size="16" font-weight="700" fill="#0f2c63" text-anchor="middle"><text x="80" y="256">DNS</text><text x="206" y="256">VPN</text><text x="332" y="256">files</text></g>
+<circle cx="332" cy="206" r="17" fill="#e2452c"/><path d="m325 199 14 14m0-14-14 14" stroke="#fff" stroke-width="5"/>
+</svg>
+<strong>Network Admin Agent</strong></a><a class="poster red" href="#level-78"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M0 252h400v48H0z" fill="#9e2a18"/><path d="M240 60h52l44 192h-96z" fill="#bd3520"/>
+<path d="M158 50a42 34 0 0 1 84 0z" fill="#f3f1ea"/><path d="M200 16a42 34 0 0 1 42 34h-22q0-22-20-34z" fill="#c9c6bb"/>
+<rect x="146" y="50" width="108" height="20" rx="4" fill="#c9c6bb"/>
+<path d="M156 70h88v156h-88z" fill="#fff"/>
+<path d="M156 112l88-42v26l-88 42zM156 190l88-42v26l-88 42z" fill="#e2452c"/><path d="M156 151l88-42v26l-88 42zM163 226l81-39v26l-27 13z" fill="#1c4fa1"/><path d="M156 70h16l-16 8z" fill="#1c4fa1"/>
+<path d="M222 70h22v156h-22z" fill="#12201b" opacity=".22"/><path d="M166 70h9v156h-9z" fill="#fff" opacity=".6"/>
+<rect x="146" y="226" width="108" height="20" rx="4" fill="#c9c6bb"/><path d="M164 246h72l-10 24h-52z" fill="#f3f1ea"/><path d="M206 246h30l-10 24h-20z" fill="#c9c6bb"/>
+</svg>
+<strong>Level 78 Barbershop</strong></a><a class="poster pink" href="#this-website"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M0 262h400v38H0z" fill="#d97f8d"/><path d="M300 40l60 222h-60z" fill="#e795a1"/>
+<rect x="92" y="28" width="212" height="238" rx="8" fill="#23302b"/><path d="M288 28h8q8 0 8 8v222q0 8-8 8h-8z" fill="#111a17"/>
+<g fill="#f3f1ea"><rect x="108" y="46" width="168" height="58" rx="4"/><rect x="108" y="116" width="168" height="58" rx="4"/><rect x="108" y="186" width="168" height="58" rx="4"/></g>
+<g fill="#c9c6bb"><path d="M108 96h168v8H108zM108 166h168v8H108zM108 236h168v8H108z"/></g>
+<g font-size="19" font-weight="700" fill="#12201b"><text x="122" y="78">Cloudflare</text><text x="122" y="148">Django</text><text x="122" y="218">PostgreSQL</text></g>
+<g fill="#3b8f62"><circle cx="258" cy="72" r="6"/><circle cx="258" cy="142" r="6"/><circle cx="258" cy="212" r="6"/></g>
+<path d="M92 72H52v70h40M92 142H52v70h40" fill="none" stroke="#1c4fa1" stroke-width="7"/>
+</svg>
+<strong>This website</strong></a>
+  </div>
+  <p class="stencil" aria-hidden="true">Post no bills</p>
+</section>
 
-    <!-- About Section -->
-    <section id="about" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Introduction</p>
-                <h2>About Me</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="person.jpg" alt="Dean Hauser - Full Stack Developer and Automation Expert from Maine" loading="lazy">
-                </div>
-                <div class="about-text">
-                    <h3>Crafting Solutions Through Code</h3>
-                    <p>
-                        As a Computer Science student at the University of Maine and an experienced freelance developer, 
-                        I bridge the gap between academic knowledge and real-world application. My passion lies in 
-                        transforming complex problems into elegant, efficient solutions.
-                    </p>
-                    <p>
-                        With expertise spanning full-stack web development, automation scripting, and modern frameworks, 
-                        I help businesses streamline their operations and enhance their digital presence. Every project 
-                        is an opportunity to push boundaries and deliver exceptional results.
-                    </p>
-                    <div class="about-skills">
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">Three.js</span>
-                        <span class="skill-tag">Automation</span>
-                        <span class="skill-tag">API Design</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="band" id="work">
+  <h2>What I’ve built</h2>
+  <article class="project" id="pc-pal">
+  <div class="project-art yellow"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M60 262h300l40 38H20z" fill="#dca416"/>
+<path d="M158 226h92l14 40H144z" fill="#c9c2ae"/><path d="M212 226h38l14 40h-44z" fill="#a39b85"/>
+<rect x="62" y="28" width="276" height="204" rx="18" fill="#efe9d8"/><path d="M320 28q18 0 18 18v168q0 18-18 18H80q-10 0-15-8h237q18 0 18-18z" fill="#c9c2ae"/>
+<rect x="84" y="48" width="218" height="152" rx="10" fill="#12322a"/>
+<path d="M108 64h156q10 0 10 10v42q0 10-10 10H138l-18 14v-14h-12q-10 0-10-10V74q0-10 10-10z" fill="#fff"/>
+<text x="112" y="90" font-size="17" font-weight="700" fill="#12322a">One step at a time.</text><text x="112" y="112" font-size="17" fill="#12322a">You’re doing fine.</text>
+<rect x="140" y="150" width="140" height="36" rx="8" fill="#e2452c"/><text x="210" y="174" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Done, next</text>
+<circle cx="288" cy="216" r="5" fill="#3b8f62"/>
+</svg>
+</div>
+  <div class="project-text">
+    <h3>PC Pal</h3>
+    <p class="kind">Group project, Generative AI course</p>
+    <p class="summary">A patient tech helper for older adults and beginners. It explains one step at a time, in plain words.</p>
+    <ul><li>The desktop version checks the actual computer: network, disk space, running apps, error logs and battery.</li><li>Only read-only diagnostic commands are allowed. Destructive ones are blocked.</li><li>Warns people about common scams, such as gift card requests and fake tech support.</li></ul>
+    <p class="tools"><b>Built with</b> React, Node.js, SQLite, Electron, Claude API</p>
+    <p><a class="text-link" href="https://github.com/IzziCooki/COS498-Group-7-Repo">See the code on GitHub</a></p>
+  </div>
+</article>
+<article class="project" id="network-admin-agent">
+  <div class="project-art blue"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<g stroke="#fff" stroke-width="7" fill="none"><path d="M92 62h94M206 80v62M206 160v32M80 246v-54h252v54M206 192v54"/></g>
+<path d="M52 82a22 22 0 0 1 4-43 30 30 0 0 1 54-3 24 24 0 0 1 0 46z" fill="#a9c8f5"/><text x="80" y="69" text-anchor="middle" font-size="16" font-weight="700" fill="#0f2c63">WAN</text>
+<rect x="156" y="36" width="104" height="50" rx="4" fill="#f7c52d"/><path d="M156 78h104v8H156z" fill="#dca416"/><text x="208" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#12201b">firewall</text>
+<rect x="136" y="130" width="140" height="38" rx="4" fill="#fff"/><path d="M136 160h140v8H136z" fill="#c3cede"/><g fill="#1c4fa1"><path d="M150 140h12v12h-12zM170 140h12v12h-12zM190 140h12v12h-12zM210 140h12v12h-12zM230 140h12v12h-12zM250 140h12v12h-12z"/></g>
+<g fill="#fff"><rect x="42" y="226" width="76" height="48" rx="4"/><rect x="168" y="226" width="76" height="48" rx="4"/><rect x="294" y="226" width="76" height="48" rx="4"/></g><g font-size="16" font-weight="700" fill="#0f2c63" text-anchor="middle"><text x="80" y="256">DNS</text><text x="206" y="256">VPN</text><text x="332" y="256">files</text></g>
+<circle cx="332" cy="206" r="17" fill="#e2452c"/><path d="m325 199 14 14m0-14-14 14" stroke="#fff" stroke-width="5"/>
+</svg>
+</div>
+  <div class="project-text">
+    <h3>Network Admin Agent</h3>
+    <p class="kind">Prototype</p>
+    <p class="summary">An AI assistant for people who run pfSense firewalls and the Linux and Windows servers behind them.</p>
+    <ul><li>Asks who is affected and what changed before it suggests a fix.</li><li>Starts with the lowest-risk repair, and plans changes with validation and rollback steps.</li><li>Has separate playbooks for DNS, VPN, backups, monitoring, server hardening and log analysis.</li></ul>
+    <p class="tools"><b>Built with</b> Claude Skills, Python, pfSense, Linux, Windows Server</p>
+    <p><a class="text-link" href="https://github.com/IzziCooki/ai-network-admin">See the code on GitHub</a></p>
+  </div>
+</article>
+<article class="project" id="level-78">
+  <div class="project-art red"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M0 252h400v48H0z" fill="#9e2a18"/><path d="M240 60h52l44 192h-96z" fill="#bd3520"/>
+<path d="M158 50a42 34 0 0 1 84 0z" fill="#f3f1ea"/><path d="M200 16a42 34 0 0 1 42 34h-22q0-22-20-34z" fill="#c9c6bb"/>
+<rect x="146" y="50" width="108" height="20" rx="4" fill="#c9c6bb"/>
+<path d="M156 70h88v156h-88z" fill="#fff"/>
+<path d="M156 112l88-42v26l-88 42zM156 190l88-42v26l-88 42z" fill="#e2452c"/><path d="M156 151l88-42v26l-88 42zM163 226l81-39v26l-27 13z" fill="#1c4fa1"/><path d="M156 70h16l-16 8z" fill="#1c4fa1"/>
+<path d="M222 70h22v156h-22z" fill="#12201b" opacity=".22"/><path d="M166 70h9v156h-9z" fill="#fff" opacity=".6"/>
+<rect x="146" y="226" width="108" height="20" rx="4" fill="#c9c6bb"/><path d="M164 246h72l-10 24h-52z" fill="#f3f1ea"/><path d="M206 246h30l-10 24h-20z" fill="#c9c6bb"/>
+</svg>
+</div>
+  <div class="project-text">
+    <h3>Level 78 Barbershop</h3>
+    <p class="kind">Website for a New York business</p>
+    <p class="summary">The website for a barbershop on the Upper East Side.</p>
+    
+    
+    <p><a class="text-link" href="https://level78barber.com">Visit level78barber.com</a></p>
+  </div>
+</article>
+<article class="project" id="this-website">
+  <div class="project-art pink"><svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+<path d="M0 262h400v38H0z" fill="#d97f8d"/><path d="M300 40l60 222h-60z" fill="#e795a1"/>
+<rect x="92" y="28" width="212" height="238" rx="8" fill="#23302b"/><path d="M288 28h8q8 0 8 8v222q0 8-8 8h-8z" fill="#111a17"/>
+<g fill="#f3f1ea"><rect x="108" y="46" width="168" height="58" rx="4"/><rect x="108" y="116" width="168" height="58" rx="4"/><rect x="108" y="186" width="168" height="58" rx="4"/></g>
+<g fill="#c9c6bb"><path d="M108 96h168v8H108zM108 166h168v8H108zM108 236h168v8H108z"/></g>
+<g font-size="19" font-weight="700" fill="#12201b"><text x="122" y="78">Cloudflare</text><text x="122" y="148">Django</text><text x="122" y="218">PostgreSQL</text></g>
+<g fill="#3b8f62"><circle cx="258" cy="72" r="6"/><circle cx="258" cy="142" r="6"/><circle cx="258" cy="212" r="6"/></g>
+<path d="M92 72H52v70h40M92 142H52v70h40" fill="none" stroke="#1c4fa1" stroke-width="7"/>
+</svg>
+</div>
+  <div class="project-text">
+    <h3>This website</h3>
+    <p class="kind">Self-hosted</p>
+    <p class="summary">More than a page: a full web application with its own database, writing tools and admin.</p>
+    <ul><li>Runs in Docker containers as a non-root user, with a read-only filesystem.</li><li>Locks out repeated failed logins, and has scripts for database and image backups.</li><li>Has automated tests for logins, permissions, publishing and image uploads.</li></ul>
+    <p class="tools"><b>Built with</b> Django, PostgreSQL, Docker, Cloudflare Tunnel</p>
+    
+  </div>
+</article>
 
-    <!-- Projects Section -->
-    <section id="projects" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Portfolio</p>
-                <h2>Featured Projects</h2>
-            </div>
-            <div class="projects-grid" id="projectsGrid">
-                <!-- Projects will be dynamically loaded here -->
-            </div>
-        </div>
-    </section>
+</section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Career</p>
-                <h2>Professional Experience</h2>
-            </div>
-            <div class="timeline" id="timeline">
-                <!-- Timeline items will be dynamically loaded here -->
-            </div>
-        </div>
-    </section>
+<section class="band about">
+  <h2>I learned support at a front desk</h2>
+  <div class="columns">
+    <div>
+      <h3>With guests</h3>
+      <p>For two summers at EHP Resort and Marina in East Hampton, I was the in-house tech support as well as guest relations. I greeted guests, answered the phones and sorted out whatever they needed.</p>
+    </div>
+    <div>
+      <h3>With clients</h3>
+      <p>I freelance too. I build websites, write scripts that automate repetitive work and collect data, and make Discord bots that send alerts in real time.</p>
+    </div>
+    <div>
+      <h3>In class</h3>
+      <p>B.S. in Computer Science, University of Maine, December 2026. I took databases, server-side and client-side web development, generative AI and computer vision.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Expertise</p>
-                <h2>Technical Skills</h2>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon">💻</div>
-                    <h3 class="skill-name">Frontend Development</h3>
-                    <p class="skill-list">
-                        React, JavaScript ES6+<br>
-                        HTML5, CSS3, Tailwind<br>
-                        Three.js, WebGL<br>
-                        Responsive Design
-                    </p>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon">⚙️</div>
-                    <h3 class="skill-name">Backend Development</h3>
-                    <p class="skill-list">
-                        Node.js, Express<br>
-                        Python, Flask<br>
-                        RESTful APIs<br>
-                        MongoDB, SQL
-                    </p>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon">🤖</div>
-                    <h3 class="skill-name">Automation & Tools</h3>
-                    <p class="skill-list">
-                        Web Scraping<br>
-                        Discord Bots<br>
-                        Task Automation<br>
-                        Git, CI/CD
-                    </p>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon">🎨</div>
-                    <h3 class="skill-name">Design & UX</h3>
-                    <p class="skill-list">
-                        UI/UX Principles<br>
-                        Figma, Adobe XD<br>
-                        Prototyping<br>
-                        User Research
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="band">
+  <h2>Notes</h2>
+  <div class="notes-grid"><article class="post-card">
+  
+  <h3><a href="/blog/proxmox-homelab-setup/">My Proxmox Homelab Setup</a></h3>
+  <p>A look into my Proxmox homelab, where I host virtual machines, game servers, web applications, and AI projects while exploring virtualization, networking, cybersecurity, and self-hosted infrastructure using Proxmox, pfSense, Docker, WireGuard, and a DigitalOcean VPS.</p>
+  <p class="kind"><time datetime="2026-10-19T17:28:00+00:00">Oct 19, 2026</time>, 2 min read</p>
+</article>
+</div>
+  <p><a class="text-link" href="/blog/">All notes</a></p>
+</section>
+<section class="fence contact">
+  <div>
+    <h2>Hiring in New York?</h2>
+    <p><a class="big-link" href="mailto:dean.hauser@maine.edu">dean.hauser@maine.edu</a></p>
+    <p><a class="big-link" href="tel:+19179357450">(917) 935-7450</a></p>
+  </div>
+  <a class="button light" href="/resume/">Read my resume</a>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="fade-in">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Get In Touch</p>
-                <h2>Let's Work Together</h2>
-            </div>
-            <div class="contact-content">
-                <p>
-                    I'm always interested in hearing about new projects and opportunities. 
-                    Whether you need a complete web application, automation solutions, or 
-                    technical consultation, I'd love to help bring your ideas to life.
-                </p>                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="8ca4abe5-035d-40f5-823b-603497dd1db6">
-                    <input type="hidden" name="subject" value="Dean Hauser Contact Form Submission">
-                    <input type="hidden" name="from_name" value="Dean Hauser Portfolio Website">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    
-                    <div class="form-group">
-                        <label for="name" class="form-label">Name</label>
-                        <input type="text" id="name" name="name" class="form-input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email" class="form-input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message" class="form-label">Message</label>
-                        <textarea id="message" name="message" class="form-textarea" required></textarea>
-                    </div>
-                    <div class="h-captcha" data-captcha="true"></div>
-                    <button type="submit" class="btn btn-primary" id="submitBtn">
-                        <span id="btnText">Send Message</span>
-                        <span id="btnLoading" class="loading" style="display: none;"></span>
-                    </button>
-                    <div id="form-status" class="form-status" style="display: none; margin-top: 1rem; padding: 1rem; border-radius: 8px; text-align: center;"></div>
-                </form>
-                <div class="contact-links">
-                    <a href="mailto:deanhauser10@gmail.com" class="contact-link">
-                        <span>📧</span> Email
-                    </a>
-                    <a href="https://github.com/IzziCooki" target="_blank" class="contact-link">
-                        <span>💻</span> GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/dean-hauser-813b10244" target="_blank" class="contact-link">
-                        <span>💼</span> LinkedIn
-                    </a>
-                    <a href="/resume.pdf" class="contact-link" target="_blank">
-                        <span>📄</span> Resume
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="footer-text">© 2024 Dean Hauser. Crafted with passion and precision.</p>
-        </div>
-    </footer>    <script src="https://web3forms.com/client/script.js" async defer></script>
-    <script src="https://js.hcaptcha.com/1.0/api.js" async defer></script>
-    <script>
-        // Data
-        const projectsData = [
-            {
-                title: "Black and White Talent",
-                description: "Music talent agency website",
-                image: "https://i.ibb.co/3YG0t1yx/Screenshot-from-2025-12-22-12-53-34.png",
-                link: "https://blackandwhitetalent.com",
-                tech: ["React", "Tailwind CSS", "JavaScript", "Express", "SSL"]
-            },
-            {
-                title: "Level 78 Barbershop",
-                description: "Redesigned website for Level 78 Barbershop in NYC",
-                image: "https://img1.wsimg.com/isteam/ip/3d27f00d-0faf-400b-9e7d-8e11d3842896/fb_183143192455787_1440x1440.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1342,cg=true",
-                link: "https://level78barber.com",
-                tech: ["HTML", "CSS", "JavaScript", "Responsive Design"]
-            },
-            {
-                title: "Local Maine Business Search",
-                description: "Client-side web app that allows you to search for the best food in Maine, or a random place if feeling risky!",
-                image: "https://lmbs.deanhauser.dev/images/logo.jpg",
-                link: "https://lmbs.deanhauser.dev/",
-                tech: ["HTML", "CSS", "JavaScript", "Responsive Design", "Prepros"]
-            },
-            {
-                title: "PDF Management",
-                description: "PDF management website, with pdf posts, comments, public pdfs, and a live chat",
-                image: "https://i.ibb.co/r2DK4vGr/Screenshot-from-2025-12-22-13-00-49.png",
-                link: "https://pdf.deanhauser.dev",
-                tech : ["React", "Express", "Socket IO", "Sqlite3", "Sessions", "Argon2"]
-            },
-            {
-                title: "Cafe Bliss",
-                description: "Modern cafe website with menu display and online ordering",
-                image: "https://i.postimg.cc/kXsX2Y8M/cafe-bliss-page.png",
-                link: "https://cafe-bliss.w3spaces.com",
-                tech: ["React", "E-commerce", "UI/UX", "Blog"]
-            },
-            {
-                title: "3D Interactive Portfolio",
-                description: "Immersive 3D portfolio experience with Three.js",
-                image: "https://i.postimg.cc/htG4T8bL/3dportfolio.png",
-                link: "https://deanhauser3dportfolio.w3spaces.com",
-                tech: ["Three.js", "WebGL", "JavaScript", "3D Graphics"]
-            },
-            {
-                title: "HauserCraft Solutions",
-                description: "My Web Development Agency website",
-                image: "https://i.postimg.cc/Qtcjhfh3/hauser-craft-page.png",
-                link: "https://hauser.pages.dev/",
-                tech: ["Next.js", "Tailwind", "Agency", "Portfolio"]
-            },
-            {
-                title: "Digital Agency",
-                description: "Digital Marketing Agency Website Template",
-                image: "https://i.postimg.cc/wBC9CCK2/hauser-designs.png",
-                link: "http://hauser-designs.w3spaces.com",
-                tech: ["Marketing", "Template", "Responsive", "Modern"]
-            },
-            {
-                title: "eBay Views Bot",
-                description: "Automated Discord bot for eBay listing analytics",
-                image: "https://opengraph.githubassets.com/1/IzziCooki/EbayViewsBot",
-                link: "https://github.com/IzziCooki/EbayViewsBot",
-                tech: ["Python", "Discord.py", "Automation"]
-            },
-            {
-                title: "AlphaVantage API Wrapper",
-                description: "Python library for financial data retrieval",
-                image: "https://opengraph.githubassets.com/1/IzziCooki/AlphaVAPI",
-                link: "https://github.com/IzziCooki/AlphaVAPI",
-                tech: ["Python", "API", "Finance", "Data Analysis"]
-            },
-            {
-                title: "Amazon Scraper",
-                description: "Web scraping tool for Amazon product data",
-                image: "https://opengraph.githubassets.com/1/IzziCooki/amazon-scraping",
-                link: "https://github.com/IzziCooki/amazon-scraping",
-                tech: ["Python", "BeautifulSoup", "Selenium", "Scraping"]
-            }
-        ];
-
-        const experienceData = [
-            {
-                title: "Freelance Developer",
-                company: "Self-Employed",
-                date: "2020 - Present",
-                description: "Developing full-stack websites using MERN stack and Python. Creating custom automation scripts and Discord bots. Delivering tailored solutions for diverse client needs."
-            },
-            {
-                title: "Technology Support",
-                company: "EHP Resort and Marina",
-                date: "June 2023 - August 2024",
-                description: "Provided in-house technology support and guest services. Ensured smooth operations and timely response to technical issues."
-            }
-        ];
-
-        // Mobile Menu Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Header scroll effect
-        let lastScroll = 0;
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            const currentScroll = window.pageYOffset;
-
-            if (currentScroll > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-
-            lastScroll = currentScroll;
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for fade-in animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Load projects
-        function loadProjects() {
-            const projectsGrid = document.getElementById('projectsGrid');
-            
-            projectsData.forEach((project, index) => {
-                const projectCard = document.createElement('div');
-                projectCard.className = 'project-card';
-                projectCard.style.animationDelay = `${index * 0.1}s`;
-                
-                projectCard.innerHTML = `
-                    <div class="project-image">
-                        <img src="${project.image}" alt="${project.title}" loading="lazy">
-                        <div class="project-overlay">
-                            <a href="${project.link}" target="_blank" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">${project.title}</h3>
-                        <p class="project-description">${project.description}</p>
-                        <div class="project-tech">
-                            ${project.tech.map(tech => `<span class="tech-badge">${tech}</span>`).join('')}
-                        </div>
-                    </div>
-                `;
-                
-                projectsGrid.appendChild(projectCard);
-            });
-        }
-
-        // Load experience timeline
-        function loadExperience() {
-            const timeline = document.getElementById('timeline');
-            
-            experienceData.forEach((exp, index) => {
-                const timelineItem = document.createElement('div');
-                timelineItem.className = 'timeline-item';
-                
-                timelineItem.innerHTML = `
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <p class="timeline-date">${exp.date}</p>
-                        <h3 class="timeline-title">${exp.title}</h3>
-                        <p class="timeline-company">${exp.company}</p>
-                        <p class="timeline-description">${exp.description}</p>
-                    </div>
-                `;
-                
-                timeline.appendChild(timelineItem);
-            });
-        }
-
-        // Contact form handling
-        const contactForm = document.getElementById('contactForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const btnText = document.getElementById('btnText');
-        const btnLoading = document.getElementById('btnLoading');
-        const formStatus = document.getElementById('form-status');
-
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            // Show loading state
-            btnText.style.display = 'none';
-            btnLoading.style.display = 'inline-block';
-            submitBtn.disabled = true;
-            
-            // Get form data
-            const formData = new FormData(contactForm);
-            
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                const data = await response.json();
-                
-                if (data.success) {
-                    // Success
-                    formStatus.style.display = 'block';
-                    formStatus.style.backgroundColor = '#10b981';
-                    formStatus.style.color = 'white';
-                    formStatus.textContent = 'Thank you for your message! I\'ll get back to you soon.';
-                    contactForm.reset();
-                } else {
-                    throw new Error('Form submission failed');
-                }
-            } catch (error) {
-                // Error
-                formStatus.style.display = 'block';
-                formStatus.style.backgroundColor = '#ef4444';
-                formStatus.style.color = 'white';
-                formStatus.textContent = 'Sorry, there was an error sending your message. Please try again.';
-            } finally {
-                // Reset button state
-                btnText.style.display = 'inline';
-                btnLoading.style.display = 'none';
-                submitBtn.disabled = false;
-                
-                // Hide status message after 5 seconds
-                setTimeout(() => {
-                    formStatus.style.display = 'none';
-                }, 5000);
-            }
-        });
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            loadProjects();
-            loadExperience();
-            
-            // Add staggered animations to skill categories
-            document.querySelectorAll('.skill-category').forEach((skill, index) => {
-                skill.style.animationDelay = `${index * 0.1}s`;
-                skill.classList.add('fade-in');
-                observer.observe(skill);
-            });
-            
-            // Add animations to timeline items
-            setTimeout(() => {
-                document.querySelectorAll('.timeline-item').forEach((item, index) => {
-                    item.style.animationDelay = `${index * 0.2}s`;
-                    item.classList.add('fade-in');
-                    observer.observe(item);
-                });
-            }, 100);
-        });
-
-        // Lazy load images
-        if ('loading' in HTMLImageElement.prototype) {
-            const images = document.querySelectorAll('img[loading="lazy"]');
-            images.forEach(img => {
-                img.src = img.src;
-            });
-        } else {
-            // Fallback for browsers that don't support lazy loading
-            const script = document.createElement('script');
-            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
-            document.body.appendChild(script);
-        }
-    </script>
+</main>
+<footer>
+  <span>© 2026 Dean Norman Hauser</span>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/izzicooki">GitHub</a>
+    <a href="https://www.linkedin.com/in/dean-hauser-813b10244/">LinkedIn</a>
+    
+  </nav>
+</footer>
 </body>
 </html>
-
-
-
-
